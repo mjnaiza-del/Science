@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Adventure with Lionel!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6dd5ed, #2193b0);
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #333;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            padding: 20px;
+            width: 95%;
+            max-width: 700px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .header {
+            position: relative;
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            color: #ff6b6b;
+            text-shadow: 2px 2px 0 #ffe66d;
+            margin-bottom: 5px;
+            font-size: 2.2rem;
+        }
+        
+        .subtitle {
+            color: #1a535c;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Auth Section Styles */
+        .auth-options {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .auth-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            background: linear-gradient(145deg, #4ecdc4, #6ce5dd);
+            color: white;
+            box-shadow: 0 4px 0 #45b7af;
+        }
+        
+        .auth-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 0 #45b7af;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #1a535c;
+            font-size: 14px;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #4ecdc4;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .btn {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            margin: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(145deg, #ff6b6b, #ff8e8e);
+            color: white;
+            box-shadow: 0 4px 0 #e55a5a;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(145deg, #4ecdc4, #6ce5dd);
+            color: white;
+            box-shadow: 0 4px 0 #45b7af;
+        }
+        
+        .btn-success {
+            background: linear-gradient(145deg, #2ecc71, #27ae60);
+            color: white;
+            box-shadow: 0 4px 0 #219653;
+        }
+        
+        .btn-info {
+            background: linear-gradient(145deg, #3498db, #2980b9);
+            color: white;
+            box-shadow: 0 4px 0 #1c6ea4;
+            font-size: 12px;
+            padding: 6px 12px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+        
+        .btn:active {
+            transform: translateY(2px);
+        }
+        
+        /* Game Styles */
+        .category-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 15px 0;
+            max-height: 150px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+        
+        .category-btn {
+            background-color: #4ecdc4;
+            border: none;
+            border-radius: 40px;
+            padding: 10px 16px;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 0 #45b7af;
+        }
+        
+        .category-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 0 #45b7af;
+        }
+        
+        .category-btn.active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #45b7af;
+            background-color: #3bb4ac;
+        }
+        
+        .quiz-area {
+            margin: 15px 0;
+            background: #f7f9fc;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: inset 0 0 8px rgba(0,0,0,0.08);
+        }
+        
+        .word-image {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, #e6e6e6, #ffffff);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            margin-bottom: 15px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+            border: 4px solid #ff6b6b;
+        }
+        
+        .science-image {
+            width: 180px;
+            height: 140px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+            border: 4px solid #ff6b6b;
+            overflow: hidden;
+        }
+        
+        .science-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .reading-passage {
+            background: #fff9e6;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 15px 0;
+            text-align: left;
+            font-size: 15px;
+            line-height: 1.5;
+            border-left: 4px solid #ff9f43;
+        }
+        
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .option {
+            background: linear-gradient(145deg, #4ecdc4, #6ce5dd);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 18px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 0 #45b7af;
+            min-width: 120px;
+        }
+        
+        .option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 0 #45b7af;
+        }
+        
+        .option.correct {
+            background: linear-gradient(145deg, #2ecc71, #27ae60);
+            box-shadow: 0 3px 0 #219653;
+        }
+        
+        .option.incorrect {
+            background: linear-gradient(145deg, #e74c3c, #c0392b);
+            box-shadow: 0 3px 0 #a33225;
+        }
+        
+        .feedback {
+            height: 30px;
+            margin: 10px 0;
+            font-weight: bold;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .correct {
+            color: #2ecc71;
+            animation: pop 0.5s;
+        }
+        
+        .incorrect {
+            color: #e74c3c;
+            animation: shake 0.5s;
+        }
+        
+        .score {
+            font-size: 16px;
+            margin-top: 10px;
+            color: #1a535c;
+            font-weight: bold;
+        }
+        
+        .celebration {
+            position: absolute;
+            font-size: 30px;
+            z-index: 10;
+            pointer-events: none;
+            animation: float 2s forwards;
+        }
+        
+        /* Progress Report Styles */
+        .progress-report {
+            text-align: left;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        
+        .progress-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #ccc;
+        }
+        
+        .progress-bar {
+            height: 16px;
+            background: #e0e0e0;
+            border-radius: 8px;
+            margin: 8px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4ecdc4, #ff6b6b);
+            border-radius: 8px;
+            transition: width 0.5s ease;
+        }
+        
+        .difficulty-list {
+            list-style-type: none;
+            padding: 0;
+            font-size: 13px;
+        }
+        
+        .difficulty-list li {
+            padding: 6px;
+            margin: 4px 0;
+            background: #f0f7ff;
+            border-radius: 6px;
+            border-left: 3px solid #ff6b6b;
+        }
+        
+        /* Certificate Styles */
+        .certificate {
+            background: linear-gradient(135deg, #fff9e6, #fff);
+            border: 15px solid #ff6b6b;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .certificate-header {
+            font-size: 28px;
+            color: #ff6b6b;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        
+        .certificate-body {
+            font-size: 18px;
+            margin: 20px 0;
+            line-height: 1.5;
+        }
+        
+        .certificate-signatures {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        
+        .signature {
+            text-align: center;
+            width: 45%;
+        }
+        
+        .signature p {
+            margin: 5px 0;
+            font-weight: bold;
+        }
+        
+        .signature-line {
+            border-top: 2px solid #333;
+            margin-top: 40px;
+            padding-top: 5px;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0); opacity: 1; }
+            100% { transform: translateY(-80px) rotate(20deg); opacity: 0; }
+        }
+        
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            50% { transform: translateX(8px); }
+            75% { transform: translateX(-8px); }
+            100% { transform: translateX(0); }
+        }
+        
+        .instructions {
+            background: #ffeaa7;
+            padding: 12px;
+            border-radius: 12px;
+            margin: 12px 0;
+            font-size: 14px;
+            color: #1a535c;
+            border: 2px dashed #ff9f43;
+        }
+        
+        .user-info {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #4ecdc4;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            z-index: 5;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .word-image {
+                width: 120px;
+                height: 120px;
+                font-size: 60px;
+            }
+            
+            .science-image {
+                width: 150px;
+                height: 120px;
+            }
+            
+            .option {
+                padding: 10px 15px;
+                font-size: 14px;
+                min-width: 100px;
+            }
+            
+            .btn {
+                padding: 10px 18px;
+                font-size: 14px;
+            }
+            
+            .certificate-header {
+                font-size: 24px;
+            }
+            
+            .certificate-body {
+                font-size: 16px;
+            }
+            
+            .category-btn {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+            
+            .auth-btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .certificate-signatures {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .signature {
+                width: 80%;
+            }
+        }
+        
+        .fun-font {
+            font-family: 'Comic Sans MS', cursive;
+        }
+    </style>
+</head>
+<body>
+    <!-- Auth Selection Section -->
+    <div class="container section active" id="auth-selection-section">
+        <div class="header">
+            <h1 class="fun-font">Science Adventure with Lionel!</h1>
+            <div class="subtitle">Let's explore the amazing world of science! 🌍</div>
+        </div>
+        
+        <div class="instructions">
+            Ready to become a science superstar? Join Lionel on an exciting science adventure!
+        </div>
+        
+        <div class="auth-options">
+            <button class="auth-btn" id="new-user-btn">New Explorer</button>
+            <button class="auth-btn" id="existing-user-btn">Returning Explorer</button>
+        </div>
+    </div>
+
+    <!-- Registration Section -->
+    <div class="container section" id="registration-section">
+        <div class="header">
+            <h1 class="fun-font">Join the Adventure!</h1>
+            <div class="subtitle">Create your explorer profile</div>
+        </div>
+        
+        <form id="registration-form">
+            <div class="form-group">
+                <label for="reg-name">Your Name:</label>
+                <input type="text" id="reg-name" required placeholder="Enter your name">
+            </div>
+            
+            <div class="form-group">
+                <label for="reg-username">Explorer Name:</label>
+                <input type="text" id="reg-username" required placeholder="Choose a cool username">
+            </div>
+            
+            <div class="form-group">
+                <label for="reg-password">Secret Code:</label>
+                <input type="password" id="reg-password" required placeholder="Create a secret code">
+            </div>
+            
+            <div class="form-group">
+                <label for="reg-age">Your Age:</label>
+                <input type="number" id="reg-age" required min="5" max="12" placeholder="How old are you?">
+            </div>
+            
+            <div class="form-group">
+                <label for="reg-grade">Your Grade:</label>
+                <select id="reg-grade" required>
+                    <option value="">Select your grade</option>
+                    <option value="1st Grade">1st Grade</option>
+                    <option value="2nd Grade">2nd Grade</option>
+                    <option value="3rd Grade">3rd Grade</option>
+                    <option value="4th Grade">4th Grade</option>
+                    <option value="5th Grade">5th Grade</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="reg-hobby">Your Favorite Science Topic:</label>
+                <input type="text" id="reg-hobby" required placeholder="e.g., Animals, Space, Plants">
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Start Adventure!</button>
+            <button type="button" class="btn btn-secondary" id="back-to-auth">Back</button>
+        </form>
+    </div>
+
+    <!-- Login Section -->
+    <div class="container section" id="login-section">
+        <div class="header">
+            <h1 class="fun-font">Welcome Back Explorer!</h1>
+            <div class="subtitle">Continue your science adventure</div>
+        </div>
+        
+        <form id="login-form">
+            <div class="form-group">
+                <label for="login-username">Explorer Name:</label>
+                <input type="text" id="login-username" required placeholder="Enter your explorer name">
+            </div>
+            
+            <div class="form-group">
+                <label for="login-password">Secret Code:</label>
+                <input type="password" id="login-password" required placeholder="Enter your secret code">
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Let's Play!</button>
+            <button type="button" class="btn btn-secondary" id="back-to-auth-from-login">Back</button>
+        </form>
+    </div>
+
+    <!-- Game Section -->
+    <div class="container section" id="game-section">
+        <div class="user-info">
+            <span id="user-display-name">Explorer</span>
+            <button class="btn btn-info" id="view-progress-btn">
+                <i class="fas fa-chart-line"></i>
+            </button>
+        </div>
+        
+        <div class="header">
+            <h1 class="fun-font">Science Adventure!</h1>
+            <div class="subtitle">Pick a science topic, read the information, then answer questions to test your knowledge!</div>
+        </div>
+        
+        <div class="category-buttons">
+            <button class="category-btn active" data-category="plants">Plants</button>
+            <button class="category-btn" data-category="animals">Animals</button>
+            <button class="category-btn" data-category="plants-animals">Plants & Animals</button>
+            <button class="category-btn" data-category="humans">Humans</button>
+            <button class="category-btn" data-category="matter">Matter</button>
+            <button class="category-btn" data-category="weather">Weather</button>
+            <button class="category-btn" data-category="seasons">Seasons</button>
+            <button class="category-btn" data-category="force-motion">Force & Motion</button>
+            <button class="category-btn" data-category="energy">Energy</button>
+            <button class="category-btn" data-category="earth">Earth's Surface</button>
+        </div>
+        
+        <div class="quiz-area">
+            <div id="question-image"></div>
+            <div id="reading-passage" class="reading-passage"></div>
+            <div class="feedback" id="feedback"></div>
+            <div class="options" id="options"></div>
+        </div>
+        
+        <div class="controls">
+            <button id="sound-btn" class="btn btn-primary">🔊 Read Question</button>
+            <button id="finish-btn" class="btn btn-success">Finish Adventure</button>
+        </div>
+        
+        <div class="score">Score: <span id="score">0</span> | Questions: <span id="questions-count">0</span></div>
+    </div>
+
+    <!-- Progress Report Section -->
+    <div class="container section" id="progress-section">
+        <div class="header">
+            <h1 class="fun-font">Science Adventure Report</h1>
+            <div class="subtitle">See how you're doing on your science journey!</div>
+        </div>
+        
+        <div class="progress-report">
+            <h3>Overall Performance</h3>
+            <div class="progress-item">
+                <p>Questions Completed: <span id="progress-questions">0</span></p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="questions-progress" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <div class="progress-item">
+                <p>Total Score: <span id="progress-score">0</span></p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="score-progress" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <div class="progress-item">
+                <p>Accuracy: <span id="progress-accuracy">0%</span></p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="accuracy-progress" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <h3>Topics Mastered</h3>
+            <ul class="difficulty-list" id="topics-list">
+                <li>No data yet. Keep playing to see your progress!</li>
+            </ul>
+            
+            <h3>Lionel's Recommendations</h3>
+            <p id="recommendations">Continue playing to receive personalized recommendations.</p>
+        </div>
+        
+        <div class="controls">
+            <button class="btn btn-primary" id="back-to-game-from-progress">Back to Game</button>
+            <button class="btn btn-success" id="view-certificate">View Certificate</button>
+        </div>
+    </div>
+
+    <!-- Certificate Section -->
+    <div class="container section" id="certificate-section">
+        <div class="certificate" id="certificate">
+            <div class="certificate-header">
+                CERTIFICATE OF ACHIEVEMENT
+            </div>
+            
+            <div class="certificate-body">
+                <p>Date: <span id="cert-date">06/09/2025</span></p>
+                
+                <p>This certificate is proudly awarded to<br>
+                <strong><span id="cert-name">Student Name</span></strong><br>
+                for outstanding performance in the Science Adventure with Maharjan and family Fun Learning Center.</p>
+                
+                <p>You successfully answered <span id="cert-questions">0</span> questions and earned <span id="cert-score">0</span> points!</p>
+                
+                <p><em>"You're a science superstar! Keep up the great work!"</em></p>
+                
+                <div class="certificate-signatures">
+                    <div class="signature">
+                        <div class="signature-line">Ananda Maharjan</div>
+                        <p>CEO & Head of Operation</p>
+                    </div>
+                    
+                    <div class="signature">
+                        <div class="signature-line">Orayza Joy Ofilas-Maharjan</div>
+                        <p>Managing Director/Chair Person</p>
+                    </div>
+                </div>
+                
+                <p>Maharjan and family Fun Learning Center</p>
+            </div>
+        </div>
+        
+        <div class="controls" style="margin-top: 20px;">
+            <button id="print-btn" class="btn btn-primary"><i class="fas fa-print"></i> Print</button>
+            <button id="download-btn" class="btn btn-secondary"><i class="fas fa-download"></i> Save Certificate</button>
+            <button id="home-btn" class="btn btn-success"><i class="fas fa-home"></i> Back to Home</button>
+        </div>
+    </div>
+
+    <script>
+        // Science question database organized by categories
+        const scienceDatabase = {
+            plants: [
+                {
+                    type: "info",
+                    title: "Plants and Their Needs",
+                    content: "Plants are living things that need sunlight, water, air, and nutrients from soil to grow. They use sunlight to make their own food through a process called photosynthesis.",
+                    image: "🌱"
+                },
+                {
+                    type: "question",
+                    question: "What do plants need to make their own food?",
+                    options: ["Sunlight", "Milk", "Books", "Toys"],
+                    correct: 0,
+                    image: "🌿"
+                },
+                {
+                    type: "question",
+                    question: "Which part of the plant absorbs water from the soil?",
+                    options: ["Roots", "Stem", "Leaves", "Flower"],
+                    correct: 0,
+                    image: "🌻"
+                },
+                {
+                    type: "question",
+                    question: "What is the process called where plants make food using sunlight?",
+                    options: ["Photosynthesis", "Respiration", "Digestion", "Circulation"],
+                    correct: 0,
+                    image: "🍃"
+                }
+            ],
+            animals: [
+                {
+                    type: "info",
+                    title: "Animals and Their Needs",
+                    content: "Animals are living things that need food, water, air, and shelter to survive. Different animals have different adaptations that help them live in their environments.",
+                    image: "🐾"
+                },
+                {
+                    type: "question",
+                    question: "Which animal has a shell for protection?",
+                    options: ["Turtle", "Lion", "Eagle", "Fish"],
+                    correct: 0,
+                    image: "🐢"
+                },
+                {
+                    type: "question",
+                    question: "What do mammals use to breathe?",
+                    options: ["Lungs", "Gills", "Skin", "Feathers"],
+                    correct: 0,
+                    image: "🐘"
+                },
+                {
+                    type: "question",
+                    question: "Which animal lives in the ocean?",
+                    options: ["Dolphin", "Elephant", "Giraffe", "Kangaroo"],
+                    correct: 0,
+                    image: "🐬"
+                }
+            ],
+            "plants-animals": [
+                {
+                    type: "info",
+                    title: "Plants and Animals Together",
+                    content: "Plants and animals depend on each other. Animals breathe oxygen that plants produce, and plants use carbon dioxide that animals breathe out. Animals also help spread plant seeds.",
+                    image: "🌍"
+                },
+                {
+                    type: "question",
+                    question: "How do bees help plants?",
+                    options: ["They pollinate flowers", "They provide shade", "They water plants", "They protect from wind"],
+                    correct: 0,
+                    image: "🐝"
+                },
+                {
+                    type: "question",
+                    question: "What do plants produce that animals need to breathe?",
+                    options: ["Oxygen", "Carbon dioxide", "Nitrogen", "Helium"],
+                    correct: 0,
+                    image: "🌳"
+                },
+                {
+                    type: "question",
+                    question: "How do animals help spread plant seeds?",
+                    options: ["By eating fruits and dispersing seeds", "By watering plants", "By providing sunlight", "By singing to plants"],
+                    correct: 0,
+                    image: "🐦"
+                }
+            ],
+            humans: [
+                {
+                    type: "info",
+                    title: "The Human Body",
+                    content: "The human body has many parts that work together. We have five senses: sight, hearing, smell, taste, and touch. Our body needs healthy food, water, exercise, and rest to stay strong.",
+                    image: "👨‍👩‍👧‍👦"
+                },
+                {
+                    type: "question",
+                    question: "Which organ pumps blood throughout the body?",
+                    options: ["Heart", "Brain", "Lungs", "Stomach"],
+                    correct: 0,
+                    image: "❤️"
+                },
+                {
+                    type: "question",
+                    question: "Which sense organ helps you see?",
+                    options: ["Eyes", "Eears", "Nose", "Tongue"],
+                    correct: 0,
+                    image: "👀"
+                },
+                {
+                    type: "question",
+                    question: "Which of these is important for strong bones?",
+                    options: ["Calcium", "Sugar", "Salt", "Oil"],
+                    correct: 0,
+                    image: "🦴"
+                }
+            ],
+            matter: [
+                {
+                    type: "info",
+                    title: "States of Matter",
+                    content: "Matter is anything that has mass and takes up space. It exists in three main states: solid (like ice), liquid (like water), and gas (like steam). Matter can change from one state to another.",
+                    image: "🧊"
+                },
+                {
+                    type: "question",
+                    question: "Which state of matter has a fixed shape and volume?",
+                    options: ["Solid", "Liquid", "Gas", "Plasma"],
+                    correct: 0,
+                    image: "📦"
+                },
+                {
+                    type: "question",
+                    question: "What is water in its gas state called?",
+                    options: ["Steam", "Ice", "Water", "Slush"],
+                    correct: 0,
+                    image: "💨"
+                },
+                {
+                    type: "question",
+                    question: "What happens when you heat a solid?",
+                    options: ["It can melt into a liquid", "It becomes a gas directly", "It disappears", "It becomes colder"],
+                    correct: 0,
+                    image: "🔥"
+                }
+            ],
+            weather: [
+                {
+                    type: "info",
+                    title: "Weather Patterns",
+                    content: "Weather is the condition of the atmosphere at a particular place and time. It includes temperature, rainfall, wind, and clouds. Weather can change from day to day.",
+                    image: "🌤️"
+                },
+                {
+                    type: "question",
+                    question: "What do we call frozen rain that falls from the sky?",
+                    options: ["Hail", "Snow", "Sleet", "Fog"],
+                    correct: 0,
+                    image: "🌨️"
+                },
+                {
+                    type: "question",
+                    question: "Which instrument measures temperature?",
+                    options: ["Thermometer", "Barometer", "Anemometer", "Hygrometer"],
+                    correct: 0,
+                    image: "🌡️"
+                },
+                {
+                    type: "question",
+                    question: "What causes wind?",
+                    options: ["The uneven heating of the Earth's surface", "Trees moving", "Clouds colliding", "The rotation of the Earth"],
+                    correct: 0,
+                    image: "💨"
+                }
+            ],
+            seasons: [
+                {
+                    type: "info",
+                    title: "The Four Seasons",
+                    content: "Seasons are periods of the year with distinct weather patterns. In many places, there are four seasons: spring, summer, fall (autumn), and winter. Seasons change because of the Earth's tilt as it orbits the Sun.",
+                    image: "🍂"
+                },
+                {
+                    type: "question",
+                    question: "Which season comes after winter?",
+                    options: ["Spring", "Summer", "Fall", "Monsoon"],
+                    correct: 0,
+                    image: "🌸"
+                },
+                {
+                    type: "question",
+                    question: "In which season do trees often lose their leaves?",
+                    options: ["Fall", "Spring", "Summer", "Winter"],
+                    correct: 0,
+                    image: "🍁"
+                },
+                {
+                    type: "question",
+                    question: "What causes the seasons to change?",
+                    options: ["The tilt of the Earth's axis", "The distance from the Sun", "The Moon's gravity", "Ocean currents"],
+                    correct: 0,
+                    image: "🌎"
+                }
+            ],
+            "force-motion": [
+                {
+                    type: "info",
+                    title: "Force and Motion",
+                    content: "Force is a push or pull that can make objects move, stop, or change direction. Motion is when an object changes position. Gravity is a force that pulls objects toward each other.",
+                    image: "⚽"
+                },
+                {
+                    type: "question",
+                    question: "What force pulls objects toward the center of the Earth?",
+                    options: ["Gravity", "Magnetism", "Friction", "Elasticity"],
+                    correct: 0,
+                    image: "🌍"
+                },
+                {
+                    type: "question",
+                    question: "Which surface would have the most friction?",
+                    options: ["Carpet", "Ice", "Wet floor", "Smooth glass"],
+                    correct: 0,
+                    image: "🧦"
+                },
+                {
+                    type: "question",
+                    question: "What happens when you push a swing?",
+                    options: ["It moves", "It changes color", "It disappears", "It makes sound"],
+                    correct: 0,
+                    image: "👧"
+                }
+            ],
+            energy: [
+                {
+                    type: "info",
+                    title: "Forms of Energy",
+                    content: "Energy is the ability to do work or cause change. There are many forms of energy including light, heat, sound, and electrical energy. Energy can change from one form to another.",
+                    image: "⚡"
+                },
+                {
+                    type: "question",
+                    question: "What form of energy comes from the Sun?",
+                    options: ["Solar energy", "Wind energy", "Water energy", "Geothermal energy"],
+                    correct: 0,
+                    image: "☀️"
+                },
+                {
+                    type: "question",
+                    question: "Which of these is a source of sound energy?",
+                    options: ["A ringing bell", "A flashlight", "A battery", "A rock"],
+                    correct: 0,
+                    image: "🔔"
+                },
+                {
+                    type: "question",
+                    question: "What do we call energy that is stored?",
+                    options: ["Potential energy", "Kinetic energy", "Solar energy", "Sound energy"],
+                    correct: 0,
+                    image: "🏹"
+                }
+            ],
+            earth: [
+                {
+                    type: "info",
+                    title: "Earth's Surface",
+                    content: "Earth's surface is made up of landforms like mountains, valleys, plains, and plateaus. Water covers about 70% of Earth's surface. The Earth's surface is constantly changing through processes like erosion and weathering.",
+                    image: "🏔️"
+                },
+                {
+                    type: "question",
+                    question: "Which of these is a body of water?",
+                    options: ["Lake", "Mountain", "Valley", "Hill"],
+                    correct: 0,
+                    image: "🌊"
+                },
+                {
+                    type: "question",
+                    question: "What is the highest type of landform?",
+                    options: ["Mountain", "Hill", "Valley", "Plain"],
+                    correct: 0,
+                    image: "⛰️"
+                },
+                {
+                    type: "question",
+                    question: "What causes canyons to form?",
+                    options: ["Erosion by water", "Volcanic eruptions", "Earthquakes", "Wind alone"],
+                    correct: 0,
+                    image: "🏞️"
+                }
+            ]
+        };
+
+        // Encouraging messages arrays
+        const correctMessages = [
+            "Awesome!",
+            "Great job!",
+            "Perfect!",
+            "Excellent!",
+            "Well done!"
+        ];
+        
+        const tryAgainMessages = [
+            "Oops! Try again!",
+            "Almost!",
+            "Not quite!",
+            "Keep trying!",
+            "Give it another shot!"
+        ];
+
+        // Game state variables
+        let currentCategory = "plants";
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let questionsCompleted = 0;
+        let currentUser = null;
+        let userData = {};
+        let currentSpeech = null;
+        
+        // DOM elements
+        const authSelectionSection = document.getElementById('auth-selection-section');
+        const registrationSection = document.getElementById('registration-section');
+        const loginSection = document.getElementById('login-section');
+        const gameSection = document.getElementById('game-section');
+        const progressSection = document.getElementById('progress-section');
+        const certificateSection = document.getElementById('certificate-section');
+        const questionImageEl = document.getElementById('question-image');
+        const readingPassageEl = document.getElementById('reading-passage');
+        const optionsEl = document.getElementById('options');
+        const feedbackEl = document.getElementById('feedback');
+        const scoreEl = document.getElementById('score');
+        const questionsCountEl = document.getElementById('questions-count');
+        const soundBtn = document.getElementById('sound-btn');
+        const finishBtn = document.getElementById('finish-btn');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const registrationForm = document.getElementById('registration-form');
+        const loginForm = document.getElementById('login-form');
+        const certNameEl = document.getElementById('cert-name');
+        const certQuestionsEl = document.getElementById('cert-questions');
+        const certScoreEl = document.getElementById('cert-score');
+        const certDateEl = document.getElementById('cert-date');
+        const printBtn = document.getElementById('print-btn');
+        const downloadBtn = document.getElementById('download-btn');
+        const homeBtn = document.getElementById('home-btn');
+        const newUserBtn = document.getElementById('new-user-btn');
+        const existingUserBtn = document.getElementById('existing-user-btn');
+        const backToAuthBtn = document.getElementById('back-to-auth');
+        const backToAuthFromLoginBtn = document.getElementById('back-to-auth-from-login');
+        const viewProgressBtn = document.getElementById('view-progress-btn');
+        const backToGameFromProgressBtn = document.getElementById('back-to-game-from-progress');
+        const viewCertificateBtn = document.getElementById('view-certificate');
+        const userDisplayName = document.getElementById('user-display-name');
+        
+        // Progress report elements
+        const progressQuestionsEl = document.getElementById('progress-questions');
+        const progressScoreEl = document.getElementById('progress-score');
+        const progressAccuracyEl = document.getElementById('progress-accuracy');
+        const questionsProgressEl = document.getElementById('questions-progress');
+        const scoreProgressEl = document.getElementById('score-progress');
+        const accuracyProgressEl = document.getElementById('accuracy-progress');
+        const topicsListEl = document.getElementById('topics-list');
+        const recommendationsEl = document.getElementById('recommendations');
+        
+        // Initialize the game
+        function initGame() {
+            // Load user data from localStorage
+            loadUserData();
+            
+            // Set up event listeners
+            soundBtn.addEventListener('click', readQuestion);
+            finishBtn.addEventListener('click', finishGame);
+            
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentCategory = btn.dataset.category;
+                    currentQuestionIndex = 0;
+                    loadQuestion();
+                });
+            });
+            
+            registrationForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                registerUser();
+            });
+            
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                loginUser();
+            });
+            
+            newUserBtn.addEventListener('click', () => {
+                showSection(registrationSection);
+            });
+            
+            existingUserBtn.addEventListener('click', () => {
+                showSection(loginSection);
+            });
+            
+            backToAuthBtn.addEventListener('click', () => {
+                showSection(authSelectionSection);
+            });
+            
+            backToAuthFromLoginBtn.addEventListener('click', () => {
+                showSection(authSelectionSection);
+            });
+            
+            viewProgressBtn.addEventListener('click', () => {
+                updateProgressReport();
+                showSection(progressSection);
+            });
+            
+            backToGameFromProgressBtn.addEventListener('click', () => {
+                showSection(gameSection);
+            });
+            
+            viewCertificateBtn.addEventListener('click', () => {
+                showSection(certificateSection);
+            });
+            
+            printBtn.addEventListener('click', printCertificate);
+            downloadBtn.addEventListener('click', downloadCertificate);
+            homeBtn.addEventListener('click', goToHome);
+            
+            // Set certificate date
+            const today = new Date();
+            certDateEl.textContent = today.toLocaleDateString();
+        }
+        
+        // Load user data from localStorage
+        function loadUserData() {
+            const data = localStorage.getItem('scienceQuizUsers');
+            if (data) {
+                userData = JSON.parse(data);
+            } else {
+                userData = {};
+            }
+        }
+        
+        // Save user data to localStorage
+        function saveUserData() {
+            localStorage.setItem('scienceQuizUsers', JSON.stringify(userData));
+        }
+        
+        // Show a specific section
+        function showSection(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            section.classList.add('active');
+        }
+        
+        // Register a new user
+        function registerUser() {
+            const username = document.getElementById('reg-username').value;
+            const password = document.getElementById('reg-password').value;
+            const name = document.getElementById('reg-name').value;
+            const age = document.getElementById('reg-age').value;
+            const grade = document.getElementById('reg-grade').value;
+            const hobby = document.getElementById('reg-hobby').value;
+            
+            // Check if username already exists
+            if (userData[username]) {
+                alert('Username already exists. Please choose a different one.');
+                return;
+            }
+            
+            // Create user object
+            userData[username] = {
+                password: password,
+                name: name,
+                age: age,
+                grade: grade,
+                hobby: hobby,
+                progress: {
+                    totalScore: 0,
+                    questionsCompleted: 0,
+                    questionsAttempted: 0,
+                    accuracy: 0,
+                    difficultTopics: {},
+                    categoryPerformance: {}
+                }
+            };
+            
+            // Save user data
+            saveUserData();
+            
+            // Log the user in
+            loginUser(username, password);
+        }
+        
+        // Login user
+        function loginUser(username, password) {
+            if (!username || !password) {
+                username = document.getElementById('login-username').value;
+                password = document.getElementById('login-password').value;
+            }
+            
+            // Check if user exists
+            if (!userData[username]) {
+                alert('Username not found. Please check your username or register as a new user.');
+                return;
+            }
+            
+            // Check password
+            if (userData[username].password !== password) {
+                alert('Incorrect password. Please try again.');
+                return;
+            }
+            
+            // Set current user
+            currentUser = username;
+            userDisplayName.textContent = userData[username].name;
+            
+            // Show game section
+            showSection(gameSection);
+            
+            // Start the game
+            loadQuestion();
+        }
+        
+        // Load the current question
+        function loadQuestion() {
+            const categoryQuestions = scienceDatabase[currentCategory];
+            if (!categoryQuestions || currentQuestionIndex >= categoryQuestions.length) {
+                // If we've reached the end of questions for this category, loop back
+                currentQuestionIndex = 0;
+            }
+            
+            const questionData = categoryQuestions[currentQuestionIndex];
+            
+            // Clear previous content
+            questionImageEl.innerHTML = '';
+            readingPassageEl.innerHTML = '';
+            optionsEl.innerHTML = '';
+            feedbackEl.textContent = '';
+            feedbackEl.className = 'feedback';
+            
+            if (questionData.type === "info") {
+                // Display informational content
+                questionImageEl.innerHTML = `<div class="word-image">${questionData.image}</div>`;
+                readingPassageEl.innerHTML = `<h3>${questionData.title}</h3><p>${questionData.content}</p>`;
+                
+                // Add a continue button
+                const continueBtn = document.createElement('button');
+                continueBtn.className = 'btn btn-primary';
+                continueBtn.textContent = 'Continue to Questions';
+                continueBtn.addEventListener('click', () => {
+                    currentQuestionIndex++;
+                    loadQuestion();
+                });
+                optionsEl.appendChild(continueBtn);
+                
+                // Hide sound button for info screens
+                soundBtn.style.display = 'none';
+            } else {
+                // Display question
+                questionImageEl.innerHTML = `<div class="word-image">${questionData.image}</div>`;
+                
+                const questionText = document.createElement('div');
+                questionText.className = 'question-text';
+                questionText.textContent = questionData.question;
+                readingPassageEl.appendChild(questionText);
+                
+                // Create options
+                questionData.options.forEach((option, index) => {
+                    const optionBtn = document.createElement('button');
+                    optionBtn.className = 'option';
+                    optionBtn.textContent = option;
+                    optionBtn.addEventListener('click', () => checkAnswer(index === questionData.correct, optionBtn, questionData));
+                    optionsEl.appendChild(optionBtn);
+                });
+                
+                // Show sound button for questions
+                soundBtn.style.display = 'inline-block';
+            }
+        }
+        
+        // Read question aloud
+        function readQuestion() {
+            // Stop any ongoing speech
+            if (currentSpeech) {
+                window.speechSynthesis.cancel();
+            }
+            
+            const categoryQuestions = scienceDatabase[currentCategory];
+            const questionData = categoryQuestions[currentQuestionIndex];
+            
+            if (questionData.type === "question") {
+                const speech = new SpeechSynthesisUtterance(questionData.question);
+                speech.rate = 0.9;
+                speech.pitch = 1.1;
+                window.speechSynthesis.speak(speech);
+                currentSpeech = speech;
+            }
+        }
+        
+        // Check answer
+        function checkAnswer(isCorrect, optionBtn, questionData) {
+            const options = optionsEl.querySelectorAll('.option');
+            options.forEach(opt => {
+                opt.classList.remove('correct', 'incorrect');
+                opt.disabled = true;
+            });
+            
+            if (isCorrect) {
+                optionBtn.classList.add('correct');
+                const randomMessage = correctMessages[Math.floor(Math.random() * correctMessages.length)];
+                feedbackEl.textContent = randomMessage;
+                feedbackEl.className = "feedback correct";
+                
+                // Add to score
+                score += 10;
+                questionsCompleted++;
+                updateScore();
+                
+                // Update user progress
+                updateUserProgress(true);
+                
+                // Create celebration effect
+                createCelebration();
+                
+                // Move to next question after delay
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    loadQuestion();
+                }, 2000);
+            } else {
+                optionBtn.classList.add('incorrect');
+                const randomMessage = tryAgainMessages[Math.floor(Math.random() * tryAgainMessages.length)];
+                feedbackEl.textContent = randomMessage;
+                feedbackEl.className = "feedback incorrect";
+                
+                // Update user progress
+                updateUserProgress(false);
+                
+                // Highlight correct answer
+                options[questionData.correct].classList.add('correct');
+                
+                // Restart the same question after delay (do not increment currentQuestionIndex)
+                setTimeout(() => {
+                    loadQuestion();
+                }, 2000);
+            }
+        }
+        
+        // Update user progress
+        function updateUserProgress(correct) {
+            if (!currentUser) return;
+            
+            const user = userData[currentUser];
+            user.progress.questionsAttempted++;
+            
+            if (correct) {
+                user.progress.questionsCompleted++;
+                user.progress.totalScore += 10;
+            } else {
+                // Track difficult topics
+                if (!user.progress.difficultTopics[currentCategory]) {
+                    user.progress.difficultTopics[currentCategory] = 0;
+                }
+                user.progress.difficultTopics[currentCategory]++;
+            }
+            
+            // Update accuracy
+            user.progress.accuracy = Math.round((user.progress.questionsCompleted / user.progress.questionsAttempted) * 100);
+            
+            // Update category performance
+            if (!user.progress.categoryPerformance[currentCategory]) {
+                user.progress.categoryPerformance[currentCategory] = {
+                    correct: 0,
+                    attempted: 0
+                };
+            }
+            
+            user.progress.categoryPerformance[currentCategory].attempted++;
+            if (correct) {
+                user.progress.categoryPerformance[currentCategory].correct++;
+            }
+            
+            // Save updated data
+            saveUserData();
+        }
+        
+        // Create celebration effect
+        function createCelebration() {
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const celebration = document.createElement('div');
+                    celebration.className = 'celebration';
+                    celebration.textContent = ['⭐', '🎉', '🎈', '👍', '👏'][Math.floor(Math.random() * 5)];
+                    celebration.style.left = Math.random() * 80 + 10 + '%';
+                    celebration.style.top = '50%';
+                    document.querySelector('.container').appendChild(celebration);
+                    
+                    // Remove element after animation completes
+                    setTimeout(() => {
+                        celebration.remove();
+                    }, 2000);
+                }, i * 100);
+            }
+        }
+        
+        // Update score display
+        function updateScore() {
+            scoreEl.textContent = score;
+            questionsCountEl.textContent = questionsCompleted;
+        }
+        
+        // Finish game and show progress report
+        function finishGame() {
+            // Update certificate
+            certNameEl.textContent = userData[currentUser].name;
+            certQuestionsEl.textContent = questionsCompleted;
+            certScoreEl.textContent = score;
+            
+            updateProgressReport();
+            showSection(progressSection);
+        }
+        
+        // Update progress report
+        function updateProgressReport() {
+            if (!currentUser) return;
+            
+            const user = userData[currentUser];
+            const progress = user.progress;
+            
+            // Update stats
+            progressQuestionsEl.textContent = progress.questionsCompleted;
+            progressScoreEl.textContent = progress.totalScore;
+            progressAccuracyEl.textContent = progress.accuracy + '%';
+            
+            // Update progress bars
+            questionsProgressEl.style.width = Math.min(progress.questionsCompleted * 5, 100) + '%';
+            scoreProgressEl.style.width = Math.min(progress.totalScore / 10, 100) + '%';
+            accuracyProgressEl.style.width = progress.accuracy + '%';
+            
+            // Update topics list
+            topicsListEl.innerHTML = '';
+            const topics = Object.entries(progress.categoryPerformance);
+            
+            if (topics.length === 0) {
+                topicsListEl.innerHTML = '<li>No topics mastered yet. Keep playing!</li>';
+            } else {
+                topics.forEach(([topic, data]) => {
+                    const accuracy = Math.round((data.correct / data.attempted) * 100);
+                    const li = document.createElement('li');
+                    li.textContent = `${topic}: ${accuracy}% accuracy`;
+                    topicsListEl.appendChild(li);
+                });
+            }
+            
+            // Update recommendations
+            let recommendations = '';
+            
+            if (progress.questionsCompleted < 10) {
+                recommendations = 'Keep exploring! Try to complete at least 10 questions.';
+            } else if (progress.accuracy < 70) {
+                recommendations = 'Focus on understanding the concepts. Take your time with each question.';
+            } else {
+                // Find weakest category
+                let weakestCategory = '';
+                let lowestAccuracy = 100;
+                
+                for (const [category, data] of Object.entries(progress.categoryPerformance)) {
+                    const accuracy = Math.round((data.correct / data.attempted) * 100);
+                    if (accuracy < lowestAccuracy) {
+                        lowestAccuracy = accuracy;
+                        weakestCategory = category;
+                    }
+                }
+                
+                if (weakestCategory) {
+                    recommendations = `Try practicing more ${weakestCategory} topics. Your accuracy there is ${lowestAccuracy}%.`;
+                } else {
+                    recommendations = 'You\'re doing great! Keep up the good work.';
+                }
+            }
+            
+            recommendationsEl.textContent = recommendations;
+        }
+        
+        // Print certificate
+        function printCertificate() {
+            window.print();
+        }
+        
+        // Download certificate as image
+        function downloadCertificate() {
+            html2canvas(document.getElementById('certificate')).then(function(canvas) {
+                const link = document.createElement('a');
+                link.download = 'science-certificate.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+        
+        // Go back to home
+        function goToHome() {
+            showSection(authSelectionSection);
+            
+            // Reset game
+            score = 0;
+            questionsCompleted = 0;
+            updateScore();
+        }
+        
+        // Initialize the game when the page loads
+        window.addEventListener('load', initGame);
+    </script>
+</body>
+</html>
